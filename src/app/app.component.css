@@ -1,0 +1,10 @@
+/* app.component.css or styles.css */
+body {
+    padding-top: 70px;  /* Adjust this value based on your navbar height */
+  }
+  
+  /* Alternatively, you can add this padding to specific sections of your content if you prefer */
+  .router-content {
+    padding-top: 70px;  /* Adjust as needed */
+  }
+  
