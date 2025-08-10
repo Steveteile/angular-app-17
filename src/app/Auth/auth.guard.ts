@@ -5,6 +5,8 @@ import { inject } from '@angular/core';
 export const authGuardTsGuard: CanActivateFn = (route, state) => {
   const auth= inject(AuthService);
   const router=inject(Router);
+ 
+
   if(auth.isLoggedIn())
   {
     return true;

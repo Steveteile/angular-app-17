@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../auth.service';
+import { LoginModel } from './login.model';
 
 @Component({
   selector: 'app-login',
@@ -27,7 +28,9 @@ export class LoginComponent {
 
   onSubmit() {
     if (this.loginForm.valid) {
-      this.auth.login(this.loginForm.value).subscribe({
+      const loginData: LoginModel = this.loginForm.value;
+
+      this.auth.login(loginData).subscribe({
         next: () => this.router.navigate(['/menu']),
         error: err => alert("Login failed: " + JSON.stringify(err.error))
       });
